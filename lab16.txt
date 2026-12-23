@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="AutoComplete Demo"
+        android:textSize="22sp" />
+
+    <AutoCompleteTextView
+        android:id="@+id/autoComplete"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter City Name"
+        android:completionThreshold="1" />
+
+    <MultiAutoCompleteTextView
+        android:id="@+id/multiAutoComplete"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Multiple Cities"
+        android:completionThreshold="1" />
+
+</LinearLayout>
+
+java
+
+package com.example.autocompletedemo;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.widget.*;
+
+public class MainActivity extends Activity {
+
+    AutoCompleteTextView auto;
+    MultiAutoCompleteTextView multi;
+
+    String cities[] = {
+        "Rajkot", "Ahmedabad", "Surat",
+        "Mumbai", "Delhi", "Pune",
+        "Jaipur", "Bangalore"
+    };
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        auto = findViewById(R.id.autoComplete);
+        multi = findViewById(R.id.multiAutoComplete);
+
+        ArrayAdapter<String> adapter =
+            new ArrayAdapter<>(this,
+                android.R.layout.simple_dropdown_item_1line,
+                cities);
+
+        auto.setAdapter(adapter);
+
+        multi.setAdapter(adapter);
+
+        multi.setTokenizer(
+            new MultiAutoCompleteTextView.CommaTokenizer()
+        );
+    }
+}
